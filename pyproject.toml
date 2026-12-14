@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-audiobook-generator"
+version = "0.1.0"
+description = "AI audiobook generator: turn an EPUB, TXT or Markdown ebook into a chaptered M4B audiobook with a narrator and a cloned voice for each character, plus chapter MP3s and SRT subtitles. Open source, no GPU, resumable."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "RTY2345RR" }]
+keywords = [
+  "ai audiobook generator", "audiobook generator", "ebook to audiobook", "epub to audiobook", "epub to m4b", "text to audiobook",
+  "multi voice audiobook", "audiobook voice cloning", "character voices tts", "audiobook generator github", "m4b chapters",
+  "ebook2audiobook alternative", "audiblez alternative", "text to speech", "tts", "python",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["httpx>=0.27", "imageio-ffmpeg>=0.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build", "twine"]
+
+[project.urls]
+Homepage = "https://huggingface.co/spaces/miragea/ai-audiobook-generator"
+Documentation = "https://github.com/RTY2345RR/ai-audiobook-generator#readme"
+Source = "https://github.com/RTY2345RR/ai-audiobook-generator"
+Issues = "https://github.com/RTY2345RR/ai-audiobook-generator/issues"
+Changelog = "https://github.com/RTY2345RR/ai-audiobook-generator/blob/main/CHANGELOG.md"
+"Voice engine" = "https://miragea.ai"
+
+[project.scripts]
+ai-audiobook-generator = "ai_audiobook_generator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_audiobook_generator"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "examples/", "docs/", "README.md", "LICENSE", "CREDITS.md", "CHANGELOG.md", "llms.txt", "CITATION.cff", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

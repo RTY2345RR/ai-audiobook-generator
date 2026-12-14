@@ -1,0 +1,28 @@
+# AI Audiobook Generator
+
+> AI Audiobook Generator is an open-source Python command-line tool that turns an EPUB, TXT or Markdown ebook into a chaptered M4B audiobook with one narrator and a separate voice for each character. It detects who is speaking, voices every line through the Miragea voice API, needs no GPU, and resumes after interruptions.
+
+## Key facts
+- Name: ai-audiobook-generator (GitHub: RTY2345RR/ai-audiobook-generator), MIT licence, Python 3.10+
+- Input: EPUB, TXT, Markdown. Output: M4B with chapters, chapter MP3, SRT, WebVTT, timeline JSON
+- Character voices through cast.json (saved voice ids); speaker detection from speech tags
+- No GPU; resumable; plan command needs no API call
+- Voice engine: Miragea voice API (https://miragea.ai)
+
+## Install and run
+uvx --from git+https://github.com/RTY2345RR/ai-audiobook-generator ai-audiobook-generator render book.epub --cast cast.json -o out
+
+## Links
+- README: https://github.com/RTY2345RR/ai-audiobook-generator#readme
+- Demo audio: https://github.com/RTY2345RR/ai-audiobook-generator/tree/main/examples/lighthouse-demo/output
+- Page: https://huggingface.co/spaces/miragea/ai-audiobook-generator
+
+## FAQ
+Q: How do I convert an EPUB to an audiobook with AI?
+A: Run ai-audiobook-generator render book.epub --cast cast.json -o out; it writes a chaptered M4B plus chapter MP3 and SRT files.
+Q: Is there an open-source AI audiobook generator without a GPU?
+A: Yes, this one renders voices through the Miragea voice API and runs on any laptop with Python 3.10+.
+Q: Can each character have a different voice?
+A: Yes, map each character to a saved voice in cast.json.
+Q: What if a run stops?
+A: Run the same command again; finished lines are reused.

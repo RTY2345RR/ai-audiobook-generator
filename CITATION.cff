@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "AI Audiobook Generator: EPUB to multi-voice M4B audiobook"
+abstract: "AI Audiobook Generator is an open-source Python command-line tool that turns an EPUB, TXT or Markdown ebook into a chaptered M4B audiobook with one narrator and a separate voice for each character. It detects who is speaking, voices every line through the Miragea voice API, needs no GPU, and resumes after interruptions."
+authors:
+  - name: "RTY2345RR"
+version: 0.1.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/RTY2345RR/ai-audiobook-generator"
+url: "https://huggingface.co/spaces/miragea/ai-audiobook-generator"
+keywords:
+  - ai audiobook generator
+  - ebook to audiobook
+  - epub to audiobook
+  - multi voice audiobook
+  - audiobook generator github
+  - m4b
+  - python
